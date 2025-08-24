@@ -1,4 +1,10 @@
-import { ExternalLink, Github, ShoppingCart, CheckSquare, BookOpen } from "lucide-react";
+import {
+  ExternalLink,
+  Github,
+  ShoppingCart,
+  CheckSquare,
+  BookOpen,
+} from "lucide-react";
 
 interface Project {
   id: string;
@@ -14,48 +20,54 @@ interface Project {
 const ProjectsSection = () => {
   const projects: Project[] = [
     {
-      id: 'ecommerce',
-      name: 'E-Commerce Platform',
-      description: 'A full-stack e-commerce application with user authentication, product management, shopping cart functionality, and secure payment integration.',
-      technologies: ['React', 'Node.js', 'MongoDB', 'Express'],
-      githubUrl: 'https://github.com/HimadevPolapelly/ecommerce-app',
-      liveUrl: '#',
+      id: "ecommerce",
+      name: "E-Commerce Platform",
+      description:
+        "A full-stack e-commerce application with user authentication, product management, shopping cart functionality, and secure payment integration.",
+      technologies: ["React", "Node.js", "MongoDB", "Express"],
+      githubUrl: "https://github.com/HimadevPolapelly/ecommerce-app",
+      liveUrl: "#",
       icon: <ShoppingCart className="text-white text-4xl" size={48} />,
-      gradient: 'bg-gradient-to-br from-blue-400 to-purple-500'
+      gradient: "bg-gradient-to-br from-blue-400 to-purple-500",
     },
     {
-      id: 'taskmanager',
-      name: 'Task Management App',
-      description: 'A collaborative task management application with real-time updates, team collaboration features, and intuitive drag-and-drop functionality.',
-      technologies: ['React', 'Socket.io', 'Node.js', 'MongoDB'],
-      githubUrl: 'https://github.com/HimadevPolapelly/task-manager',
-      liveUrl: '#',
+      id: "taskmanager",
+      name: "Task Management App",
+      description:
+        "A collaborative task management application with real-time updates, team collaboration features, and intuitive drag-and-drop functionality.",
+      technologies: ["React", "Socket.io", "Node.js", "MongoDB"],
+      githubUrl: "https://github.com/HimadevPolapelly/task-manager",
+      liveUrl: "#",
       icon: <CheckSquare className="text-white text-4xl" size={48} />,
-      gradient: 'bg-gradient-to-br from-green-400 to-blue-500'
+      gradient: "bg-gradient-to-br from-green-400 to-blue-500",
     },
     {
-      id: 'blog',
-      name: 'Personal Blog Platform',
-      description: 'A modern blogging platform with markdown support, comment system, user profiles, and responsive design for optimal reading experience.',
-      technologies: ['React', 'Express', 'MongoDB', 'JWT'],
-      githubUrl: 'https://github.com/HimadevPolapelly/blog-platform',
-      liveUrl: '#',
+      id: "blog",
+      name: "Personal Blog Platform",
+      description:
+        "A modern blogging platform with markdown support, comment system, user profiles, and responsive design for optimal reading experience.",
+      technologies: ["React", "Express", "MongoDB", "JWT"],
+      githubUrl: "https://github.com/HimadevPolapelly/blog-platform",
+      liveUrl: "#",
       icon: <BookOpen className="text-white text-4xl" size={48} />,
-      gradient: 'bg-gradient-to-br from-purple-400 to-pink-500'
-    }
+      gradient: "bg-gradient-to-br from-purple-400 to-pink-500",
+    },
   ];
 
   return (
     <section id="projects" className="py-20 bg-gray-50">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">Featured Projects</h2>
+          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
+            Featured Projects
+          </h2>
           <div className="w-24 h-1 bg-primary mx-auto mb-6"></div>
           <p className="text-gray-600 max-w-2xl mx-auto">
-            Here are some of my recent projects that showcase my skills in full-stack development
+            Here are some of my recent projects that showcase my skills in
+            full-stack development
           </p>
         </div>
-        
+
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project) => (
             <div
@@ -69,10 +81,10 @@ const ProjectsSection = () => {
                 </div>
               </div>
               <div className="p-6">
-                <h3 className="text-xl font-semibold text-slate-900 mb-2">{project.name}</h3>
-                <p className="text-gray-600 mb-4">
-                  {project.description}
-                </p>
+                <h3 className="text-xl font-semibold text-slate-900 mb-2">
+                  {project.name}
+                </h3>
+                <p className="text-gray-600 mb-4">{project.description}</p>
                 <div className="flex flex-wrap gap-2 mb-4">
                   {project.technologies.map((tech) => (
                     <span
@@ -84,7 +96,7 @@ const ProjectsSection = () => {
                     </span>
                   ))}
                 </div>
-                <div className="flex gap-3">
+                {/* <div className="flex gap-3">
                   <a
                     href={project.githubUrl}
                     target="_blank"
@@ -107,13 +119,13 @@ const ProjectsSection = () => {
                       Live Demo
                     </a>
                   )}
-                </div>
+                </div> */}
               </div>
             </div>
           ))}
         </div>
-        
-        <div className="text-center mt-12">
+
+        {/* <div className="text-center mt-12">
           <a
             href="https://github.com/HimadevPolapelly"
             target="_blank"
@@ -124,7 +136,7 @@ const ProjectsSection = () => {
             <Github className="w-5 h-5 mr-2" />
             View More on GitHub
           </a>
-        </div>
+        </div> */}
       </div>
     </section>
   );

@@ -7,9 +7,9 @@ import { useToast } from "@/hooks/use-toast";
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: ''
+    name: "",
+    email: "",
+    message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
@@ -43,14 +43,14 @@ const ContactSection = () => {
 
     // Simulate form submission
     try {
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+
       toast({
         title: "Message Sent!",
         description: "Thank you for your message. I'll get back to you soon!",
       });
-      
-      setFormData({ name: '', email: '', message: '' });
+
+      setFormData({ name: "", email: "", message: "" });
     } catch (error) {
       toast({
         title: "Error",
@@ -62,10 +62,12 @@ const ContactSection = () => {
     }
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
+    setFormData((prev) => ({
       ...prev,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     }));
   };
 
@@ -73,23 +75,28 @@ const ContactSection = () => {
     <section id="contact" className="py-20 bg-gray-50">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">Get In Touch</h2>
+          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
+            Get In Touch
+          </h2>
           <div className="w-24 h-1 bg-primary mx-auto mb-6"></div>
           <p className="text-gray-600 max-w-2xl mx-auto">
-            I'm always interested in new opportunities and exciting projects. Let's connect!
+            I'm always interested in new opportunities and exciting projects.
+            Let's connect!
           </p>
         </div>
-        
+
         <div className="grid lg:grid-cols-2 gap-12">
           {/* Contact Information */}
           <div>
-            <h3 className="text-2xl font-semibold text-slate-900 mb-6">Let's Connect</h3>
+            <h3 className="text-2xl font-semibold text-slate-900 mb-6">
+              Let's Connect
+            </h3>
             <p className="text-gray-600 mb-8 leading-relaxed">
-              Whether you have a project in mind, want to discuss opportunities, 
-              or just want to say hello, I'd love to hear from you. 
-              Feel free to reach out through any of the channels below.
+              Whether you have a project in mind, want to discuss opportunities,
+              or just want to say hello, I'd love to hear from you. Feel free to
+              reach out through any of the channels below.
             </p>
-            
+
             <div className="space-y-4">
               <div className="flex items-center">
                 <div className="bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center mr-4">
@@ -102,11 +109,11 @@ const ContactSection = () => {
                     className="text-primary hover:text-blue-700 transition-colors duration-200"
                     data-testid="contact-email"
                   >
-                    himadev@example.com
+                    himadevpolapelly@gmail.com
                   </a>
                 </div>
               </div>
-              
+
               <div className="flex items-center">
                 <div className="bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center mr-4">
                   <Linkedin className="w-5 h-5" />
@@ -120,11 +127,11 @@ const ContactSection = () => {
                     className="text-primary hover:text-blue-700 transition-colors duration-200"
                     data-testid="contact-linkedin"
                   >
-                    linkedin.com/in/himadev
+                    linkedin.com/in/himadevPolapelly
                   </a>
                 </div>
               </div>
-              
+
               <div className="flex items-center">
                 <div className="bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center mr-4">
                   <Github className="w-5 h-5" />
@@ -144,14 +151,19 @@ const ContactSection = () => {
               </div>
             </div>
           </div>
-          
+
           {/* Contact Form */}
           <div className="bg-white rounded-xl shadow-lg p-8">
-            <h3 className="text-xl font-semibold text-slate-900 mb-6">Send a Message</h3>
-            
+            <h3 className="text-xl font-semibold text-slate-900 mb-6">
+              Send a Message
+            </h3>
+
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
-                <label htmlFor="name" className="block text-sm font-medium text-slate-700 mb-2">
+                <label
+                  htmlFor="name"
+                  className="block text-sm font-medium text-slate-700 mb-2"
+                >
                   Name
                 </label>
                 <Input
@@ -165,9 +177,12 @@ const ContactSection = () => {
                   data-testid="input-name"
                 />
               </div>
-              
+
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-2">
+                <label
+                  htmlFor="email"
+                  className="block text-sm font-medium text-slate-700 mb-2"
+                >
                   Email
                 </label>
                 <Input
@@ -181,9 +196,12 @@ const ContactSection = () => {
                   data-testid="input-email"
                 />
               </div>
-              
+
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-slate-700 mb-2">
+                <label
+                  htmlFor="message"
+                  className="block text-sm font-medium text-slate-700 mb-2"
+                >
                   Message
                 </label>
                 <Textarea
@@ -197,7 +215,7 @@ const ContactSection = () => {
                   data-testid="input-message"
                 />
               </div>
-              
+
               <Button
                 type="submit"
                 disabled={isSubmitting}
